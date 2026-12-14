@@ -1,5 +1,5 @@
 Comprendre l'approche Agile et Scrum — Version minimalisée
-1. Cascade vs Agile
+1. cycles de V vs Agile
 - Cascade : étapes successives, planifiées dès le début.
 - Agile : cycles courts, avec tests et améliorations continues.
 
