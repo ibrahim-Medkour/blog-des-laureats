@@ -125,7 +125,7 @@ style: |
 # Sprint 1 Review
 ### Online competition platform
 
-- **Learner** : El faquihi ayoub
+- **Learner** : ibrahim medkour
 - **Supervisor** : ES-SARRAJ Fouad
 - **Institution** : Solicode Tanger
 - **Field** : Web Development
