@@ -15,11 +15,12 @@ Elle permettra de centraliser les témoignages, les expériences et les réalisa
 
 Concevoir et développer une plateforme web responsive permettant aux lauréats de partager leurs expériences professionnelles, aux visiteurs de consulter les articles et les profils, et aux administrateurs de gérer les publications.
 
-- **Spécifique (S) :** proposer des espaces de consultation, de contribution et d'administration.
-- **Mesurable (M) :** valider les fonctionnalités à travers des tests et des critères d'acceptation définis dans le Product Backlog.
-- **Atteignable (A) :** organiser le développement en sprints Scrum.
-- **Réaliste (R) :** utiliser Laravel, MySQL, Blade, Tailwind CSS, Preline UI et Alpine.js.
-- **Temporel (T) :** livrer un MVP fonctionnel à la fin du cycle de développement.
+- **Spécifique (S) :** L'objectif doit être clair et précis.
+- **Mesurable (M) :** L'objectif doit être quantifiable pour mesurer les résultats.
+- **Atteignable (A) :** L'objectif doit être possible à atteindre avec les moyens disponibles.
+- **Réaliste (R) :** L'objectif doit être adapté à la situation et aux contraintes réelles.
+- **Temporel (T) :** L'objectif doit avoir une durée ou une date limite précise.
+
 
 ## 3. Périmètre du Projet
 
