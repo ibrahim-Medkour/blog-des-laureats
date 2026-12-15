@@ -1,6 +1,6 @@
 # Note de Cadrage — Blog des Lauréats
 
-**Projet :** Blog des Lauréats  
+**Projet :** Blog des Lauréats
 **Établissement :** Solicode Tanger  
 **Référent pédagogique :** ESSARRAJ Fouad  
 **Product Owner :** Groupe 1
