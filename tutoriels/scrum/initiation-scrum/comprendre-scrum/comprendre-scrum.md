@@ -1,28 +1,26 @@
 Comprendre l'approche Agile et Scrum — Version minimalisée
-1. cycles de V vs Agile
+## 1. cycles de V vs Agile
 - Cascade : étapes successives, planifiées dès le début.
 - Agile : cycles courts, avec tests et améliorations continues.
 
-2. Les 4 valeurs Agile
+## 2. Les 4 valeurs Agile
 1. Individus et interactions.
 2. Logiciel fonctionnel.
 3. Collaboration avec le client.
 4. Adaptation au changement.
 
-3. Les 3 piliers Scrum
+## 3. Les 3 piliers Scrum
 - Transparence : travail visible.
 - Inspection : vérifier régulièrement.
 - Adaptation : corriger et améliorer.
 
-4. Les 3 rôles Scrum
+## 4. Les 3 rôles Scrum
 - Product Owner : définit et priorise les besoins.
 - Scrum Master : facilite Scrum et supprime les obstacles.
 - Développeurs : réalisent le produit.
 
-5. Les 5 événements Scrum
 
-
-
+## 5. Les 5 événements Scrum
 1. Sprint : période de travail (1 mois maximum).
 2. Sprint Planning : planifier le Sprint.
 3. Daily Scrum : réunion quotidienne (15 min).
@@ -53,5 +51,5 @@ Premier Sprint :
 - Retrospective : améliorer le travail.
 Incrément attendu : une application fonctionnelle de gestion des produits.
 
-1. Conclusion
+## Conclusion
 Scrum permet de développer progressivement une application grâce aux cycles courts, aux retours et à l'amélioration continue.
