@@ -1,0 +1,451 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog des Lauréats</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+<div x-data="blogApp()">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b border-slate-200">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+            <!-- Logo -->
+            <a href="#" class="text-xl font-bold text-indigo-600">
+                Blog<span class="text-slate-900">Lauréats</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#" class="text-indigo-600 font-medium">Accueil</a>
+                <a href="#articles" class="text-slate-600 hover:text-indigo-600">Articles</a>
+                <a href="#about" class="text-slate-600 hover:text-indigo-600">À propos</a>
+            </div>
+
+            <!-- Desktop Button -->
+            <a href="#"
+               class="hidden md:block bg-indigo-600 text-white px-5 py-2.5 rounded-lg hover:bg-indigo-700 transition">
+                Espace Lauréat
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button
+                @click="menuOpen = !menuOpen"
+                class="md:hidden text-2xl"
+                aria-label="Ouvrir le menu">
+                ☰
+            </button>
+        </nav>
+
+        <!-- Mobile Navigation -->
+        <div x-show="menuOpen" x-transition class="md:hidden px-6 pb-5 space-y-4">
+            <a href="#" @click="menuOpen = false" class="block">Accueil</a>
+            <a href="#articles" @click="menuOpen = false" class="block">Articles</a>
+            <a href="#about" @click="menuOpen = false" class="block">À propos</a>
+            <a href="#" class="block text-indigo-600 font-medium">Espace Lauréat</a>
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="bg-white">
+        <div class="max-w-7xl mx-auto px-6 py-20 text-center">
+
+            <span class="inline-block bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+                La communauté des lauréats
+            </span>
+
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                Apprenez, partagez et
+                <span class="text-indigo-600">évoluez ensemble.</span>
+            </h1>
+
+            <p class="text-slate-500 max-w-2xl mx-auto text-lg mb-8">
+                Découvrez des conseils, des tutoriels et des expériences
+                partagés par la communauté des lauréats.
+            </p>
+
+            <a href="#articles"
+               class="inline-block bg-indigo-600 text-white px-7 py-3 rounded-lg font-medium hover:bg-indigo-700 transition">
+                Explorer les articles →
+            </a>
+
+            <!-- Statistics -->
+            <div class="grid grid-cols-3 gap-6 max-w-2xl mx-auto mt-16">
+
+                <div>
+                    <h2 class="text-3xl font-bold text-indigo-600">120+</h2>
+                    <p class="text-sm text-slate-500">Articles</p>
+                </div>
+
+                <div>
+                    <h2 class="text-3xl font-bold text-indigo-600">80+</h2>
+                    <p class="text-sm text-slate-500">Lauréats</p>
+                </div>
+
+                <div>
+                    <h2 class="text-3xl font-bold text-indigo-600">15+</h2>
+                    <p class="text-sm text-slate-500">Catégories</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ARTICLES SECTION -->
+    <section id="articles" class="max-w-7xl mx-auto px-6 py-20">
+
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold mb-3">Nos derniers articles</h2>
+            <p class="text-slate-500">
+                Explorez les connaissances et expériences de nos lauréats.
+            </p>
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="mb-8">
+            <input
+                type="search"
+                x-model="search"
+                placeholder="Rechercher un article..."
+                class="w-full md:max-w-md rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="flex flex-wrap gap-3 mb-10">
+
+            <template x-for="category in categories" :key="category">
+                <button
+                    @click="activeCategory = category"
+                    :class="activeCategory === category
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-400'"
+                    class="px-4 py-2 rounded-full text-sm font-medium transition"
+                    x-text="category">
+                </button>
+            </template>
+
+        </div>
+
+
+        <!-- ARTICLES GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <template x-for="article in filteredArticles" :key="article.id">
+
+                <article
+                    @click="selectedArticle = article"
+                    class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition cursor-pointer">
+
+                    <span
+                        class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-4"
+                        :class="article.color"
+                        x-text="article.category">
+                    </span>
+
+                    <h3 class="text-xl font-bold mb-3"
+                        x-text="article.title">
+                    </h3>
+
+                    <p class="text-slate-500 text-sm leading-6 mb-6"
+                       x-text="article.description">
+                    </p>
+
+                    <div class="border-t border-slate-100 pt-4 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-sm font-semibold" x-text="article.author"></p>
+                            <p class="text-xs text-slate-400" x-text="article.date"></p>
+                        </div>
+
+                        <span class="text-indigo-600 text-sm font-medium">
+                            Lire →
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </template>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div
+            x-show="filteredArticles.length === 0"
+            class="text-center py-16 bg-white rounded-2xl border border-slate-200">
+
+            <div class="text-4xl mb-4">🔍</div>
+
+            <h3 class="text-xl font-bold mb-2">
+                Aucun article trouvé
+            </h3>
+
+            <p class="text-slate-500">
+                Essayez une autre recherche ou catégorie.
+            </p>
+
+            <button
+                @click="search = ''; activeCategory = 'Tous'"
+                class="mt-5 text-indigo-600 font-medium">
+                Réinitialiser les filtres
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="bg-indigo-50 py-16">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+
+            <h2 class="text-3xl font-bold mb-4">
+                Une communauté qui partage ses connaissances
+            </h2>
+
+            <p class="text-slate-600 leading-7">
+                Le Blog des Lauréats est un espace de partage
+                qui permet aux anciens apprenants de transmettre
+                leurs expériences, leurs conseils et leurs compétences
+                aux nouvelles générations.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 py-12">
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+
+            <div>
+                <h3 class="text-xl font-bold text-white mb-4">
+                    Blog des Lauréats
+                </h3>
+
+                <p class="text-sm leading-6">
+                    Partageons nos expériences et construisons
+                    ensemble une communauté de connaissances.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white font-semibold mb-4">Navigation</h3>
+
+                <div class="space-y-3 text-sm">
+                    <a href="#" class="block hover:text-white">Accueil</a>
+                    <a href="#articles" class="block hover:text-white">Articles</a>
+                    <a href="#about" class="block hover:text-white">À propos</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-white font-semibold mb-4">Informations</h3>
+
+                <p class="text-sm leading-6">
+                    Projet pédagogique réalisé dans le cadre
+                    de la formation Solicode.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 mt-10 pt-6 border-t border-slate-700 text-center text-sm">
+            © 2026 Blog des Lauréats. Tous droits réservés.
+        </div>
+
+    </footer>
+
+
+    <!-- ARTICLE MODAL -->
+    <div
+        x-show="selectedArticle !== null"
+        x-transition.opacity
+        @keydown.escape.window="selectedArticle = null"
+        @click.self="selectedArticle = null"
+        class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4"
+        style="display: none;">
+
+        <div
+            x-show="selectedArticle !== null"
+            x-transition
+            class="bg-white rounded-2xl p-8 max-w-xl w-full max-h-[85vh] overflow-y-auto">
+
+            <div class="flex justify-between items-center mb-6">
+
+                <span
+                    x-show="selectedArticle"
+                    class="text-xs font-medium px-3 py-1 rounded-full"
+                    :class="selectedArticle?.color"
+                    x-text="selectedArticle?.category">
+                </span>
+
+                <button
+                    @click="selectedArticle = null"
+                    class="text-slate-500 text-2xl"
+                    aria-label="Fermer">
+                    ×
+                </button>
+
+            </div>
+
+            <h2
+                class="text-2xl font-bold mb-4"
+                x-text="selectedArticle?.title">
+            </h2>
+
+            <p
+                class="text-slate-500 text-sm mb-6"
+                x-text="selectedArticle?.author + ' • ' + selectedArticle?.date">
+            </p>
+
+            <p
+                class="text-slate-600 leading-7"
+                x-text="selectedArticle?.content">
+            </p>
+
+            <button
+                @click="selectedArticle = null"
+                class="mt-8 bg-indigo-600 text-white px-5 py-3 rounded-lg hover:bg-indigo-700">
+                Fermer
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ALPINE.JS LOGIC -->
+<script>
+function blogApp() {
+    return {
+
+        menuOpen: false,
+        search: '',
+        activeCategory: 'Tous',
+        selectedArticle: null,
+
+        categories: [
+            'Tous',
+            'Conseils Carrière',
+            'Tutoriels Laravel',
+            'Insertion Professionnelle',
+            'Architecture & Bonnes Pratiques'
+        ],
+
+        articles: [
+
+            {
+                id: 1,
+                title: 'Comment réussir son entretien technique ?',
+                category: 'Conseils Carrière',
+                color: 'bg-blue-100 text-blue-700',
+                description: 'Découvrez les bonnes pratiques pour préparer votre entretien technique.',
+                content: 'Pour réussir un entretien technique, préparez les fondamentaux de votre spécialité, entraînez-vous à résoudre des problèmes et apprenez à expliquer votre raisonnement clairement.',
+                author: 'Ahmed',
+                date: '10 Décembre 2026'
+            },
+
+            {
+                id: 2,
+                title: 'Débuter avec Laravel',
+                category: 'Tutoriels Laravel',
+                color: 'bg-red-100 text-red-700',
+                description: 'Une introduction au framework Laravel et à ses fonctionnalités principales.',
+                content: 'Laravel est un framework PHP qui facilite le développement d’applications web. Il propose un système de routage, des contrôleurs, des modèles et un moteur de templates.',
+                author: 'Youssef',
+                date: '08 Décembre 2026'
+            },
+
+            {
+                id: 3,
+                title: 'Réussir son insertion professionnelle',
+                category: 'Insertion Professionnelle',
+                color: 'bg-green-100 text-green-700',
+                description: 'Les étapes importantes pour préparer son entrée dans le monde professionnel.',
+                content: 'Pour préparer son insertion professionnelle, il est important de construire un CV clair, développer ses compétences et préparer ses entretiens.',
+                author: 'Sara',
+                date: '05 Décembre 2026'
+            },
+
+            {
+                id: 4,
+                title: 'Comprendre l’architecture MVC',
+                category: 'Architecture & Bonnes Pratiques',
+                color: 'bg-purple-100 text-purple-700',
+                description: 'Comprendre la séparation des responsabilités dans une application.',
+                content: 'MVC est un modèle architectural qui sépare une application en trois parties : Model pour les données, View pour l’interface et Controller pour gérer les interactions.',
+                author: 'Omar',
+                date: '02 Décembre 2026'
+            },
+
+            {
+                id: 5,
+                title: 'Les bonnes pratiques Git',
+                category: 'Conseils Carrière',
+                color: 'bg-blue-100 text-blue-700',
+                description: 'Apprenez à organiser votre travail avec Git et GitHub.',
+                content: 'Utilisez des commits clairs, créez des branches pour vos fonctionnalités et travaillez avec des pull requests pour faciliter la collaboration.',
+                author: 'Salma',
+                date: '01 Décembre 2026'
+            },
+
+            {
+                id: 6,
+                title: 'Créer une API avec Laravel',
+                category: 'Tutoriels Laravel',
+                color: 'bg-red-100 text-red-700',
+                description: 'Les premières étapes pour créer une API REST avec Laravel.',
+                content: 'Une API REST permet à plusieurs applications de communiquer. Laravel propose des routes et des contrôleurs pour construire des endpoints HTTP.',
+                author: 'Mehdi',
+                date: '28 Novembre 2026'
+            }
+
+        ],
+
+        get filteredArticles() {
+
+            return this.articles.filter(article => {
+
+                const matchesCategory =
+                    this.activeCategory === 'Tous' ||
+                    article.category === this.activeCategory;
+
+                const query = this.search.toLowerCase().trim();
+
+                const matchesSearch =
+                    article.title.toLowerCase().includes(query) ||
+                    article.description.toLowerCase().includes(query) ||
+                    article.category.toLowerCase().includes(query);
+
+                return matchesCategory && matchesSearch;
+
+            });
+
+        }
+
+    };
+}
+</script>
+
+</body>
+</html>
+```
