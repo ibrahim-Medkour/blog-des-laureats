@@ -4,7 +4,7 @@
 
 ## 1. Définition de l'immersion empathique
 
-L'immersion empathique est une étape du Design Thinking qui consiste à comprendre les utilisateurs, leurs besoins, leurs habitudes et leurs difficultés avant de concevoir une solution.
+ empathique est une étape du Design Thinking qui consiste à comprendre les utilisateurs, leurs besoins, leurs habitudes et leurs difficultés avant de concevoir une solution.
 
 Elle permet de se mettre à la place de l'utilisateur afin de comprendre son expérience réelle et d'éviter de créer une application basée uniquement sur nos suppositions.
 
