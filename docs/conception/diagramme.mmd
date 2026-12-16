@@ -1,0 +1,18 @@
+flowchart TD
+    A["1. Atterrissage sur la Page d'Accueil (/)"] --> B["2. Découverte de la Hero Section & Statistiques"]
+    B --> C["3. Consultation de la Barre de Filtres thématiques"]
+
+    C --> D{"Action Utilisateur"}
+    D -- "Clic Catégorie" --> E["Actualisation réactive de la Grille (Alpine.js)"]
+    D -- "Recherche texte" --> F["Filtrage des cartes par mot-clé"]
+    D -- "Clic Espace Lauréat" --> G["Redirection vers /login"]
+
+    E --> H{"Résultat du Filtrage"}
+    H -- "Articles trouvés" --> I["Affichage des Cartes d'Articles"]
+    H -- "Aucun article" --> J["Affichage de l'État Vide (Empty State)"]
+
+    I --> K{"Choix de Lecture"}
+    K -- "Clic Carte / Titre" --> L["Ouverture Modale de Lecture Rapide"]
+    K -- "Clic Profil Auteur" --> M["Accès à la Fiche Lauréat"]
+
+    J --> N["Clic 'Réinitialiser les filtres'"] --> C
