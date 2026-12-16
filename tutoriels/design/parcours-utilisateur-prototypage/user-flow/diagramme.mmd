@@ -1,0 +1,21 @@
+flowchart TD
+    A([Début]) --> B[Accéder à l'application Movie]
+    B --> C[Afficher la page d'accueil]
+    C --> D[Consulter les films disponibles]
+    D --> E[Saisir le nom du film]
+    E --> F{Recherche vide ?}
+
+    F -->|Oui| G[Afficher un message demandant un nom]
+    G --> E
+
+    F -->|Non| H[Lancer la recherche]
+    H --> I{Film trouvé ?}
+
+    I -->|Oui| J[Afficher les résultats]
+    J --> K[Sélectionner un film]
+    K --> L[Afficher les détails du film]
+    L --> M([Fin])
+
+    I -->|Non| N[Afficher Aucun film trouvé]
+    N --> O[Modifier la recherche]
+    O --> E
