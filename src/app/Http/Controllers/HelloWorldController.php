@@ -14,6 +14,6 @@ class HelloWorldController extends Controller
             'phpVersion' => PHP_VERSION,
             'laravelVersion' => app()->version(),
         ]);
-    }  
+    }
 
 }
