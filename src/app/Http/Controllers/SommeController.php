@@ -4,12 +4,16 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+
 class SommeController extends Controller
 {
-    public function Somcalculer(int $x, int $y)
+    public function calculer(int $x, int $y)
     {
-        return view("nom-de-la-vue", [
-            $sommes = $x + $y
+        $sommes = $x + $y;
+        return view("somme", [
+            "x" => $x,
+            "y" => $y,
+            'somme' => $sommes
         ]);
 
     }
