@@ -24,7 +24,9 @@ par des tests automatisés.
 
 ## 4. Critères d'acceptation
 
-- Le lecteur peut accéder à un article publié.
+- La page d'accueil affiche une liste paginée des articles publiés.
+- Un message est affiché si aucun article publié n'est disponible.
+- Le lecteur peut accéder à un article publié depuis la page d'accueil.
 - Le titre, l'auteur, la date de publication et le contenu
   complet de l'article sont affichés.
 - Un article non publié ne peut pas être consulté.
@@ -92,9 +94,10 @@ par des tests automatisés.
 
 **Issue :** [#5](https://github.com/ibrahim-Medkour/blog-des-laureats/issues/5)
 
+- [ ] Configurer MySQL et vérifier la connexion.
 - [ ] Définir la structure de la table articles.
 - [ ] Créer et exécuter la migration.
-- [ ] Créer le modèle Eloquent Article.
+- [ ] Créer le modèle Eloquent Article avec `fillable`, `casts` et un scope de publication.
 - [ ] Définir les relations nécessaires.
 - [ ] Créer ArticleFactory.
 - [ ] Créer ArticleSeeder.
@@ -109,14 +112,14 @@ par des tests automatisés.
 
 **Issue :** [#6](https://github.com/ibrahim-Medkour/blog-des-laureats/issues/6)
 
-- [ ] Créer ArticleService.
+- [ ] Créer ArticleService en utilisant `Article::query()`.
 - [ ] Implémenter la récupération des articles publiés.
 - [ ] Implémenter la récupération d'un article publié.
-- [ ] Créer les contrôleurs nécessaires.
+- [ ] Créer `HomeController` et `ArticleController`.
 - [ ] Utiliser l'injection de dépendances.
 - [ ] Définir les routes nommées.
 - [ ] Gérer les articles inexistants ou non publiés (404).
-- [ ] Prévoir la pagination si nécessaire.
+- [ ] Implémenter la pagination des articles publiés.
 
 **Commit :**
 
@@ -128,12 +131,12 @@ par des tests automatisés.
 
 - [ ] Créer ou réutiliser un layout Blade.
 - [ ] Utiliser Tailwind CSS et Vite.
-- [ ] Créer un accès minimal aux articles publiés.
+- [ ] Créer la page d'accueil des articles publiés avec `@forelse` et `route()`, sans réaliser entièrement US-02.
 - [ ] Créer la vue de détail d'un article.
 - [ ] Afficher le contenu complet de l'article.
 - [ ] Gérer les états vides.
 - [ ] Prévoir une page d'erreur 404.
-- [ ] Afficher les liens de pagination si nécessaire.
+- [ ] Afficher les liens de pagination sur la page d'accueil.
 - [ ] Vérifier le responsive design.
 
 **Commit :**
@@ -147,12 +150,12 @@ par des tests automatisés.
 - [ ] Vérifier la configuration de `.env.testing`.
 - [ ] Vérifier l'isolation de la base de données de test.
 - [ ] Utiliser RefreshDatabase pour les tests avec MySQL.
-- [ ] Créer les tests Unit de la logique métier.
-- [ ] Créer les tests Feature de consultation.
+- [ ] Créer `ArticleServiceTest` avec PHPUnit.
+- [ ] Créer `ArticleConsultationTest` avec PHPUnit.
 - [ ] Tester la consultation d'un article publié (200).
 - [ ] Tester un article inexistant (404).
 - [ ] Tester un article non publié (404).
-- [ ] Tester la pagination si elle est implémentée.
+- [ ] Tester la pagination et l'état vide de la page d'accueil.
 - [ ] Exécuter `php artisan test`.
 - [ ] Corriger les éventuelles erreurs.
 
@@ -207,6 +210,7 @@ Une User Story est considérée comme terminée lorsque :
 - [ ] Le code est propre, lisible et organisé.
 - [ ] Les articles publiés sont consultables.
 - [ ] Les articles non publiés sont protégés.
+- [ ] La page d'accueil, la pagination et l'état vide fonctionnent.
 - [ ] L'interface est responsive.
 - [ ] Les tests Unit et Feature passent avec succès.
 - [ ] La documentation est à jour.
@@ -224,7 +228,7 @@ de commit contenant `Closes #numéro`.
 La fermeture automatique intervient lorsque le commit
 correspondant est intégré à la branche par défaut.
 
-Les tâches sont suivies selon les statuts :
+Pour cette session, le suivi repose sur les Issues GitHub ; le tableau Kanban sera utilisé dans les sessions suivantes. Les statuts prévus sont :
 
 - Todo
 - In Progress
