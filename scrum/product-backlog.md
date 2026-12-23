@@ -1,126 +1,103 @@
-# Sprint 1 — Blog des Lauréats
 
-## 1. Niveau d'encadrement
+# Product Backlog : Blog des Lauréats
 
-Découvrir (Imiter).
+## 1. Règles du Backlog
 
-## 2. Sprint Goal
+Le Product Backlog s'appuie sur la Vision Produit et les Personas du projet.
 
-Permettre au lecteur de consulter un article publié
-depuis la page d'accueil du Blog des Lauréats, en
-utilisant Laravel, MySQL et une architecture MVC
-avec une couche Service.
+- **Format User Story :** En tant que [Persona], je veux [Action] afin de [Bénéfice].
+- **Critères INVEST :** Indépendante, Négociable, Valeur, Estimable, Petite et Testable.
+- **Priorisation MoSCoW :** Must Have, Should Have, Could Have et Won't Have.
+- **Estimation :** Utilisation de la suite de Fibonacci (1, 2, 3, 5, 8).
 
-## 3. User Story
+## 2. Grands Blocs (Epics)
 
-### US-01 — Lire un article
+- **Epic 1 — Lecture & Recherche :** Accueil, lecture des articles, catégories, tags et recherche.
+- **Epic 2 — Auteurs & Profils :** Inscription, connexion, profils des lauréats et annuaire.
+- **Epic 3 — Rédaction & Modération :** Création, modification, soumission et validation des articles.
+- **Epic 4 — Administration & API :** Gestion des catégories, des tags, des rôles, des permissions et API JSON.
 
-En tant que lecteur, je veux lire un article publié
-complet afin de découvrir les conseils d'un lauréat.
+## 3. Liste des User Stories
 
-- Epic : Epic 1 — Lecture & Recherche
-- Priorité : Must Have
-- Estimation : 2 Story Points
+### Must Have (Indispensable)
 
-## 4. Critères d'acceptation
+**US-01 — Lire un article (Epic 1, 2 pts)**
 
-- Le lecteur peut accéder à la page d'accueil.
-- La page d'accueil affiche les articles publiés.
-- Les articles non publiés ne sont pas accessibles.
-- Le lecteur peut accéder au détail d'un article.
-- La page de détail affiche le titre et le contenu complet.
-- Une page 404 est affichée si l'article est introuvable.
-- Un message est affiché si aucun article n'est disponible.
-- La liste des articles est paginée.
-- Les pages sont responsives.
+En tant que lecteur, je veux lire un article publié complet afin de découvrir les conseils d'un lauréat.
 
-## 5. Découpage en tâches techniques
+**US-02 — Voir les derniers articles (Epic 1, 3 pts)**
 
-### 5.1. Architecture et conception
+En tant que lecteur, je veux voir les derniers articles sur la page d'accueil afin de suivre les nouveautés du blog.
 
-- T01 — Rédiger l'ADR-01 : architecture MVC + Service.
-- T02 — Réaliser le diagramme de contexte.
-- T03 — Réaliser le diagramme de cas d'utilisation.
-- T04 — Réaliser le diagramme de classes statique.
+**US-03 — Filtrer les articles par catégorie (Epic 1, 2 pts)**
 
-### 5.2. Base de données
+En tant que lecteur, je veux filtrer les articles par catégorie afin de trouver rapidement les sujets qui m'intéressent.
 
-- T05 — Configurer MySQL et créer la migration articles.
-- T06 — Créer le modèle Eloquent Article.
-- T07 — Créer ArticleFactory et ArticleSeeder.
+**US-04 — Gérer les catégories (Epic 4, 3 pts)**
 
-### 5.3. Back-end
+En tant qu'administrateur, je veux créer, modifier et supprimer des catégories afin d'organiser les articles du blog.
 
-- T08 — Créer ArticleService.
-- T09 — Créer HomeController, ArticleController et les routes.
+**US-05 — Se connecter et modifier son profil (Epic 2, 3 pts)**
 
-### 5.4. Front-end
+En tant que lauréat, je veux me connecter et modifier mon profil afin de présenter mon parcours professionnel.
 
-- T10 — Créer le layout Blade et compiler les assets.
-- T11 — Créer la page d'accueil des articles.
-- T12 — Créer la page de détail et la page 404.
-- T13 — Ajouter la pagination.
+**US-06 — Créer et modifier un article (Epic 3, 5 pts)**
 
-### 5.5. Tests
+En tant que lauréat, je veux créer et modifier mes articles avec des tags afin de partager mon expérience professionnelle.
 
-- T14 — Préparer la base de test et RefreshDatabase.
-- T15 — Créer le test unitaire ArticleServiceTest.
-- T16 — Créer le test Feature ArticleConsultationTest.
+**US-07 — Enregistrer et soumettre un article (Epic 3, 3 pts)**
 
-### 5.6. Clôture du Sprint
+En tant que lauréat, je veux enregistrer mon article comme brouillon puis le soumettre pour validation afin de le faire examiner avant sa publication.
 
-- T17 — Contrôler la qualité et rédiger le rapport DoD.
-- T18 — Réaliser la Sprint Review.
-- T19 — Affiner le backlog et réaliser la rétrospective.
+**US-08 — Valider ou refuser un article (Epic 3, 5 pts)**
 
-## 6. Sprint Backlog — Issues et commits
+En tant que modérateur, je veux valider ou refuser les articles soumis afin de garantir la qualité du contenu publié.
 
-| ID | Issue GitHub | Message de commit | Statut |
-|---|---|---|---|
-| T01 | US-01 — Rédiger ADR-01 | `docs: document MVC and service architecture. Closes #X` | To Do |
-| T02 | US-01 — Diagramme de contexte | `docs: add context diagram. Closes #X` | To Do |
-| T03 | US-01 — Diagramme de cas d'utilisation | `docs: add use case diagram. Closes #X` | To Do |
-| T04 | US-01 — Diagramme de classes | `docs: add class diagram. Closes #X` | To Do |
-| T05 | US-01 — MySQL et migration articles | `feat: configure MySQL and create articles migration. Closes #X` | To Do |
-| T06 | US-01 — Modèle Article | `feat: create Article model. Closes #X` | To Do |
-| T07 | US-01 — Factory et Seeder | `feat: add article factory and seeder. Closes #X` | To Do |
-| T08 | US-01 — ArticleService | `feat: create ArticleService. Closes #X` | To Do |
-| T09 | US-01 — Controllers et routes | `feat: add article controllers and routes. Closes #X` | To Do |
-| T10 | US-01 — Layout Blade et assets | `feat: create Blade layout and configure assets. Closes #X` | To Do |
-| T11 | US-01 — Page d'accueil | `feat: create articles homepage. Closes #X` | To Do |
-| T12 | US-01 — Détail article et page 404 | `feat: create article details and 404 page. Closes #X` | To Do |
-| T13 | US-01 — Pagination | `feat: add articles pagination. Closes #X` | To Do |
-| T14 | US-01 — Environnement de test | `test: configure testing database. Closes #X` | To Do |
-| T15 | US-01 — Test unitaire | `test: add ArticleServiceTest. Closes #X` | To Do |
-| T16 | US-01 — Test Feature | `test: add ArticleConsultationTest. Closes #X` | To Do |
-| T17 | US-01 — Rapport DoD | `docs: add sprint 1 DoD report. Closes #X` | To Do |
-| T18 | US-01 — Sprint Review | `docs: add sprint 1 review report. Closes #X` | To Do |
-| T19 | US-01 — Rétrospective et backlog | `docs: add retrospective and refine backlog. Closes #X` | To Do |
+**US-09 — Rechercher des articles sans recharger la page (Epic 1, 5 pts)**
 
-## 7. Definition of Done (DoD)
+En tant que lecteur, je veux rechercher et filtrer les articles sans recharger la page afin de trouver rapidement le contenu souhaité.
 
-- [ ] Les diagrammes UML sont réalisés.
-- [ ] L'ADR-01 est rédigé.
-- [ ] L'architecture MVC + Service est respectée.
-- [ ] La migration articles fonctionne correctement.
-- [ ] Le modèle Article est fonctionnel.
-- [ ] Les données de test sont générées.
-- [ ] Les articles publiés sont accessibles.
-- [ ] Les articles non publiés sont inaccessibles.
-- [ ] La page d'accueil est fonctionnelle.
-- [ ] La page de détail est fonctionnelle.
-- [ ] La page 404 est fonctionnelle.
-- [ ] La pagination fonctionne correctement.
-- [ ] Les pages sont responsives.
-- [ ] Les tests Unit et Feature passent.
-- [ ] Les critères d'acceptation de US-01 sont validés.
-- [ ] Le code est versionné sur GitHub.
-- [ ] Les Issues sont fermées par les commits associés.
-- [ ] La documentation est à jour.
+**US-10 — Gérer les rôles et permissions (Epic 4, 5 pts)**
 
-## 8. Clôture du Sprint
+En tant qu'administrateur, je veux attribuer des rôles et des permissions aux utilisateurs afin de contrôler leurs accès au blog.
 
-- [ ] Rapport de contrôle de la DoD.
-- [ ] Sprint Review et démonstration de l'application.
-- [ ] Sprint Retrospective.
-- [ ] Affinement du Product Backlog pour le Sprint 2.
+### Should Have (Utile)
+
+**US-11 — Consulter l'annuaire des lauréats (Epic 2, 3 pts)**
+
+En tant que lecteur, je veux consulter l'annuaire des lauréats et leurs profils afin de découvrir leurs parcours professionnels.
+
+**US-12 — Afficher le temps de lecture (Epic 1, 1 pt)**
+
+En tant que lecteur, je veux voir le temps de lecture estimé d'un article afin de savoir combien de temps est nécessaire pour le lire.
+
+**US-13 — Accéder aux données via une API JSON (Epic 4, 3 pts)**
+
+En tant que développeur, je veux accéder aux données du blog via une API JSON sécurisée avec Laravel Sanctum afin de les utiliser dans d'autres applications.
+
+### Could Have (Confort)
+
+**US-14 — Partager un article (Epic 1, 2 pts)**
+
+En tant que lecteur, je veux partager un article sur les réseaux sociaux afin de faire découvrir son contenu à d'autres personnes.
+
+### Won't Have (Hors périmètre de cette version)
+
+Les fonctionnalités non prévues dans cette première version seront étudiées dans une version future du produit.
+
+## 4. Résumé des priorités
+
+| Priorité | User Stories |
+|---|---|
+| Must Have | US-01 à US-10 |
+| Should Have | US-11 à US-13 |
+| Could Have | US-14 |
+| Won't Have | Fonctionnalités futures non retenues |
+
+## 5. Estimation des efforts
+
+Les Story Points sont estimés selon la complexité, l'effort et l'incertitude de chaque User Story.
+
+La suite de Fibonacci utilisée est : 1, 2, 3, 5, 8.
+
+Ces estimations restent à valider avec l'équipe et le Product Owner.
