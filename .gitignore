@@ -1,0 +1,30 @@
+# Laravel local environment files
+/src/.env
+/src/.env.*
+!/src/.env.example
+!/src/.env.testing
+
+# Composer and npm dependencies
+/src/vendor/
+/src/node_modules/
+
+# Build and local runtime artifacts
+/src/public/build/
+/src/public/hot
+/src/public/storage
+/src/public/fonts-manifest.dev.json
+/src/storage/*.key
+/src/storage/pail/
+/src/storage/logs/*.log
+/src/bootstrap/cache/*.php
+!/src/bootstrap/cache/.gitignore
+/src/.phpunit.cache/
+/src/.phpunit.result.cache
+/src/.phpactor.json
+
+# Local IDE and OS files
+/src/.vscode/
+/src/.idea/
+.DS_Store
+Thumbs.db
+*.log
