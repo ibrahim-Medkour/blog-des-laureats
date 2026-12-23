@@ -1,38 +1,50 @@
-# ADR-01 : Architecture MVC + Couche Service
 
-- **Statut :** Accepté
-- **Date :** 2026-12-09
+# ADR-01 — Architecture MVC + Couche Service
 
-## Contexte
-À partir du Sprint 1, l'application doit traiter des règles métier (filtrage des articles publiés, calcul du temps de lecture, gestion d'un article absent) tout en restant simple à lire, tester et faire évoluer sur les sprints suivants.
+## 1. Contexte
 
-## Options Envisagées
-- **Option 1 — MVC classique (logique dans le Contrôleur) :** Le contrôleur devient vite long et difficile à tester de façon isolée.
-- **Option 2 — MVC + Couche Service + Repository :** Ajoute une couche supplémentaire d'abstraction au-dessus de l'ORM, inutile à ce stade.
-- **Option 3 — MVC + Couche Service (Retenue) :** Sépare clairement la présentation HTTP (Contrôleur), les règles métier (Service) et l'accès aux données (Modèle).
+Dans le Sprint 1, la User Story US-01 permet au lecteur
+de consulter un article publié.
 
-## Décision
-Nous ajoutons une **couche Service** à l'architecture **MVC** (**MVC + Couche Service**) :
+Placer les requêtes et la logique métier dans le
+contrôleur risque de le rendre trop complexe.
+
+## 2. Décision
+
+Nous choisissons l'architecture MVC + Couche Service
+pour séparer les responsabilités.
 
 ```mermaid
 flowchart LR
-    USER["Utilisateur / Navigateur"] --> CTRL["Contrôleur (Présentation)"]
-    CTRL --> SVC["Couche Service (Logique métier)"]
-    SVC --> MODEL["Modèle (Accès aux données)"]
-    MODEL --> DB[("Base de Données")]
-    CTRL --> VIEW["Vue (Affichage HTML)"]
+    U[Utilisateur] --> C[Contrôleur]
+    C --> S[Service]
+    S --> M[Modèle]
+    M --> DB[(Base de données)]
+    C --> V[Vue]
 ```
 
-### Responsabilité de chaque couche
-- **Contrôleur :** Reçoit la demande de l'utilisateur, appelle le Service métier et retourne la Vue adaptée. Il ne contient aucune requête vers la base de données.
-- **Service métier :** Porte les règles métier et demande les données au Modèle.
-- **Modèle :** Représente les données de l'application et communique avec la base de données.
-- **Vue :** Affiche les données en HTML à l'utilisateur.
+### Responsabilités
 
-## Conséquences
-- **Avantages :**
-  - Chaque partie du code a une **responsabilité** claire.
-  - Le Contrôleur reste léger et lisible.
-  - La logique métier est isolée dans le Service et plus facile à tester.
-- **Limites :**
-  - Pour des cas très simples, créer un Service ajoute un fichier intermédiaire.
+- Contrôleur : reçoit la requête, appelle le Service
+  et retourne la Vue.
+- Service : gère la logique métier des articles.
+- Modèle : gère l'accès aux données.
+- Vue : affiche les informations au lecteur.
+
+## 3. Conséquences
+
+### Avantages
+
+- Séparation des responsabilités.
+- Contrôleurs simples.
+- Code facile à maintenir.
+- Logique métier facile à tester.
+
+### Inconvénients
+
+- Un fichier Service supplémentaire.
+- Une organisation plus complexe pour les cas simples.
+
+
+
+
