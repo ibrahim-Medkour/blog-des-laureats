@@ -1,24 +1,22 @@
 # Diagramme de classes statique — Itération 1
 
-## Entité métier
+**Phase : Conception | Sprint : 1**
 
 ```mermaid
 classDiagram
     class Article {
         +int id
         +string title
-        +text content
-        +string author
+        +string slug
+        +text excerpt
+        +longText content
+        +string author_name
+        +int reading_time
+        +boolean is_published
         +datetime published_at
-        +datetime created_at
-        +datetime updated_at
     }
 ```
 
-Un article est consultable lorsque sa date de publication est renseignée et atteinte. Le nom de l'auteur est représenté ici par un attribut simple ; la structure définitive sera validée lors de la conception de la base de données.
+La classe Article représente les données métier nécessaires à la consultation. Le slug identifie l'article dans l'URL, excerpt contient son résumé et reading_time indique le temps de lecture en minutes. is_published indique son état de publication et published_at sa date de publication.
 
-## Architecture prévue
-
-Le modèle Eloquent Article représente les données. ArticleService porte les règles de consultation et HomeController / ArticleController traitent les requêtes et transmettent les données aux vues Blade. Ces composants techniques ne figurent pas dans le diagramme métier statique.
-
-Cette conception pourra évoluer lors des prochains sprints.
+Le diagramme reste limité à l'entité métier, sans contrôleurs ni services.
