@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
-            
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->text('excerpt');
+            $table->longText('content');
+            $table->string('author_name');
+            $table->unsignedSmallInteger('reading_time')->default(1);
+            $table->boolean('is_published')->default(true)->index();
+            $table->timestamp('published_at')->nullable()->index();
             $table->timestamps();
         });
     }
